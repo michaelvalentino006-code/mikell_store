@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}PC Maintenance Pro &mdash; Jasa Maintenance & Cleaning Laptop/PC{% endblock %}</title>
+  <meta name="description" content="PC Maintenance Pro menyediakan layanan maintenance laptop dan PC: cleaning, repaste thermal, upgrade hardware, dan perbaikan cepat oleh teknisi profesional.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,700;1,500&family=Work+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <a href="{{ url_for('beranda') }}" class="brand">
+        <img src="{{ url_for('static', filename='img/logo mikel.jpeg') }}" alt="PC Maintenance Pro" class="brand-logo">
+        <span class="brand-text">PC Maintenance Pro</span>
+      </a>
+      <nav>
+        <ul class="site-nav">
+          <li><a href="#tentang">Tentang</a></li>
+          <li><a href="#layanan">Layanan</a></li>
+          <li><a href="#testimoni">Testimoni</a></li>
+          <li><a href="#kontak">Kontak</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  {% block content %}{% endblock %}
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; {{ 2026 }} PC Maintenance Pro. Semua hak cipta dilindungi.</p>
+      <p>Maintenance dan service profesional untuk laptop dan PC Anda.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,170 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-copy">
+        <span class="hero-eyebrow">Maintenance Laptop/PC &mdash; 2026</span>
+        <h1>Service laptop dan PC Anda<br>oleh teknisi <em>handal</em>.</h1>
+        <p class="lede">
+          Kami menyediakan service cleaning, thermal repaste, upgrade hardware, dan perbaikan cepat untuk
+          semua laptop dan PC. Solusi profesional agar perangkat Anda kembali dingin dan stabil.
+        </p>
+        <div class="hero-actions">
+          <a href="#layanan" class="btn btn-primary">Lihat Layanan</a>
+          <a href="#kontak" class="btn btn-ghost">Konsultasi Gratis</a>
+        </div>
+      </div>
+      <div class="hero-stamp-wrap">
+        <div class="hero-stamp">
+          <img src="{{ url_for('static', filename='img/logo mikel.jpeg') }}" alt="Stamp PC Maintenance Pro" class="hero-stamp-img">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TENTANG ================= -->
+  <section class="tentang" id="tentang">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-index">No. 01</span>
+          <h2>Tentang Kami</h2>
+        </div>
+        <p>Teknisi profesional siap menjaga laptop dan PC Anda tetap optimal dengan perawatan berkala dan perbaikan cepat.</p>
+      </div>
+
+      <div class="tentang-grid">
+        <div class="tentang-item">
+          <span class="angka">01</span>
+          <h3>Cleaning Deep</h3>
+          <p>Pembersihan internal menyeluruh untuk menghilangkan debu, kotoran, dan menjaga sirkulasi udara.</p>
+        </div>
+        <div class="tentang-item">
+          <span class="angka">02</span>
+          <h3>Repaste Thermal</h3>
+          <p>Ganti thermal paste CPU/GPU untuk menurunkan suhu dan meningkatkan stabilitas sistem.</p>
+        </div>
+        <div class="tentang-item">
+          <span class="angka">03</span>
+          <h3>Upgrade Hardware</h3>
+          <p>Upgrade RAM, SSD, dan komponen lain untuk performa lebih cepat dan lancar.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LAYANAN (dari database) ================= -->
+  <section class="produk" id="layanan">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-index">No. 02</span>
+          <h2>Layanan Kami</h2>
+        </div>
+        <p>Paket layanan service laptop dan PC yang dibuat untuk kebutuhan rutin dan perbaikan mendesak.</p>
+      </div>
+
+      <ul class="produk-list">
+        {% set service_images = ['cleaning.jpeg', 'repaste.jpeg', 'ram.jpeg', 'maintenace.jpeg', 'gaming.jpeg'] %}
+        {% for item in produk %}
+        <li class="produk-item">
+          <div class="produk-image-wrap">
+            <img src="{{ url_for('static', filename='img/' ~ (service_images[loop.index0] if loop.index0 < service_images|length else 'service-' ~ loop.index ~ '.jpeg')) }}" alt="{{ item.nama }}" class="produk-image" onerror="this.src='{{ url_for('static', filename='img/placeholder.jpeg') }}'">
+          </div>
+          <span class="produk-kode">{{ item.kode }}</span>
+          <div class="produk-nama-wrap">
+            <span class="produk-nama">{{ item.nama }}</span>
+            <span class="produk-titik"></span>
+          </div>
+          <span class="produk-harga">Rp {{ "{:,}".format(item.harga).replace(",", ".") }}</span>
+          <p class="produk-deskripsi">{{ item.deskripsi }}</p>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= BRAND LOGOS ================= -->
+  <section class="testimoni" id="testimoni">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-index">No. 03</span>
+          <h2>Brand yang kami layani</h2>
+        </div>
+        <p>Servis laptop/PC dari merek ternama seperti Acer, ASUS, Lenovo, HP, dan Dell.</p>
+      </div>
+
+      <div class="brand-grid">
+        {% set brand_logos = ['acer.jpeg', 'asus.jpeg', 'lenovo.jpeg', 'hp.jpeg', 'dell.jpeg'] %}
+        {% for logo in brand_logos %}
+        <div class="brand-card">
+          <img src="{{ url_for('static', filename='img/' ~ logo) }}" alt="{{ logo.split('.')[0] }}" class="brand-logo-img">
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= KONTAK ================= -->
+  <section class="kontak" id="kontak">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-index">No. 04</span>
+          <h2>Hubungi Kami</h2>
+        </div>
+        <p>Tertarik dengan layanan service laptop/PC kami? Kirim pesan dan tim kami akan segera membalas.</p>
+      </div>
+
+      <div class="kontak-grid">
+        <div class="kontak-info">
+          <div class="item">
+            <span class="label">Email</span>
+            <span class="value">michael.valentino006@gmail.com</span>
+          </div>
+          <div class="item">
+            <span class="label">WhatsApp</span>
+            <span class="value">+62 81805992006</span>
+          </div>
+          <div class="item">
+            <span class="label">Jam Operasional</span>
+            <span class="value">Senin&ndash;Sabtu, 09.00&ndash;18.00 WIB</span>
+          </div>
+        </div>
+
+        <div class="kontak-form-wrap">
+          {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+              {% for category, message in messages %}
+                <div class="flash flash-{{ category }}">{{ message }}</div>
+              {% endfor %}
+            {% endif %}
+          {% endwith %}
+
+          <form class="kontak-form" action="{{ url_for('kirim_kontak') }}" method="POST">
+            <div class="form-row">
+              <div>
+                <label for="nama">Nama</label>
+                <input type="text" id="nama" name="nama" placeholder="Nama lengkap" required>
+              </div>
+              <div>
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="nama@email.com" required>
+              </div>
+            </div>
+            <div>
+              <label for="pesan">Pesan</label>
+              <textarea id="pesan" name="pesan" placeholder="Tulis pertanyaan atau pesan Anda di sini..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Kirim Pesan</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+{% endblock %}
